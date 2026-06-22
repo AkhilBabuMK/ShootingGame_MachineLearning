@@ -9,15 +9,11 @@ model.eval()
 def test():
     _, _, xs_test, ys_test = load_data()
 
-    
-
     with torch.no_grad():
         predictions = model(xs_test)
         print(predictions)
         loss = torch.nn.MSELoss()(predictions, ys_test)
         print(f"Test Loss: {loss.item():.4f}")
-
-#result 
 
 def real_time_inference(last_five_frames):
     if last_five_frames is None:
